@@ -1,22 +1,61 @@
-import 'package:firebase_core/firebase_core.dart';
-import 'package:flutter/material.dart';
-import 'screens/screens.dart';
+import 'package:material_ui/material_ui.dart';
 
-Future<void> main() async{
+import 'app_theme.dart';
+import 'data/note_repository.dart';
+import 'data/open_repository.dart';
+import 'screens/home_screen.dart';
+import 'widgets/message_view.dart';
+
+void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
-  runApp(const MyApp());
+  runApp(const MementoApp(open: openRepository));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({Key? key}) : super(key: key);
+class MementoApp extends StatefulWidget {
+  const MementoApp({super.key, required this.open});
 
-  // This widget is the root of your application.
+  final Future<NoteRepository> Function() open;
+
+  @override
+  State<MementoApp> createState() => _MementoAppState();
+}
+
+class _MementoAppState extends State<MementoApp> {
+  late Future<NoteRepository> _repository = widget.open();
+
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      title: 'Memento',
       debugShowCheckedModeBanner: false,
-      home: HomeScreen(),
+      theme: AppTheme.home,
+      home: FutureBuilder(
+        future: _repository,
+        builder: (context, snapshot) {
+          if (snapshot.connectionState != ConnectionState.done) {
+            return const Scaffold(
+              body: Center(child: CircularProgressIndicator()),
+            );
+          }
+          if (snapshot.hasError) {
+            debugPrint('Could not open the notes: ${snapshot.error}');
+            return Scaffold(
+              body: MessageView(
+                title: 'Could not connect to your notes',
+                detail: 'Check your connection, then try again.',
+                action: FilledButton(
+                  onPressed: () {
+                    final repository = widget.open();
+                    setState(() => _repository = repository);
+                  },
+                  child: const Text('Try again'),
+                ),
+              ),
+            );
+          }
+          return HomeScreen(repository: snapshot.requireData);
+        },
+      ),
     );
   }
 }
