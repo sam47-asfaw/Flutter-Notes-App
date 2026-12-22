@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- `flutter build web --base-href` fills this in. -->
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <title>Memento</title>
+  <meta name="claude:search" content="Memento is a working notes app with sample notes on coloured cards over a navy background. Write, edit, search and delete notes, undo a delete, and pick a colour for each note. Notes are kept in the browser. Similar to sticky notes or Google Keep.">
+  <meta name="description" content="Memento, a colourful notes app.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000633">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Memento">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { height: 100%; margin: 0; background: #000633; }
+    #loading {
+      height: 100%;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color: #fff;
+      font: 16px/1.5 system-ui, sans-serif;
+    }
+    #loading h1 { margin: 0; font-size: 28px; }
+    #loading p { margin: 4px 0 0; }
+  </style>
+</head>
+<body>
+  <div id="loading">
+    <h1>Memento</h1>
+    <p role="status">Opening your notes…</p>
+  </div>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
